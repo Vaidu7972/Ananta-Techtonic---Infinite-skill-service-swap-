@@ -1,0 +1,7 @@
+[build]
+  publish = "extracted_site/tachyon-satellite/frontend"
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
