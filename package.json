@@ -1,0 +1,8 @@
+{
+  "name": "anantatechtonic",
+  "version": "1.0.0",
+  "description": "Ananta Techtonic - Future of Cashless Trade",
+  "scripts": {
+    "start": "cp -r extracted_site/tachyon-satellite/frontend/* ."
+  }
+}

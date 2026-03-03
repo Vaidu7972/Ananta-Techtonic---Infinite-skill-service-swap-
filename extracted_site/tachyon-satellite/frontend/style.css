@@ -1,0 +1,863 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #00cec9;
+    --dark-bg: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: #1e293b;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    /* Override Bootstrap CSS variables for dark theme */
+    --bs-body-color: #f8fafc;
+    --bs-body-color-rgb: 248, 250, 252;
+    --bs-body-bg: #0f172a;
+    --bs-body-bg-rgb: 15, 23, 42;
+    --bs-emphasis-color: #f8fafc;
+    --bs-emphasis-color-rgb: 248, 250, 252;
+    --bs-secondary-color: #94a3b8;
+    --bs-secondary-color-rgb: 148, 163, 184;
+    --bs-tertiary-color: rgba(248, 250, 252, 0.5);
+    --bs-heading-color: #ffffff;
+    --bs-link-color: #00cec9;
+    --bs-link-hover-color: #a29bfe;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animated Gradient Orbs */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    animation: float 10s infinite alternate;
+}
+
+body::before {
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    top: -100px;
+    left: -200px;
+}
+
+body::after {
+    background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+    bottom: -200px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        transform: translateY(50px) scale(1.1);
+    }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+    border-color: rgba(108, 92, 231, 0.5);
+}
+
+/* Typography Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+}
+
+/* .text-gradient is defined in the Glossy Text section below */
+
+/* Custom Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #4834d4 100%);
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4834d4 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #00b894 100%);
+    color: #fff;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 206, 201, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-accent:hover {
+    background: linear-gradient(135deg, #00b894 0%, var(--accent-color) 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 206, 201, 0.6);
+}
+
+.btn-outline-glow {
+    background: transparent;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-outline-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--accent-color);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+.btn-outline-glow:hover::before {
+    width: 100%;
+}
+
+.btn-outline-glow:hover {
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 206, 201, 0.6);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Navbar overrides */
+.navbar {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--text-muted) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-color) !important;
+}
+
+/* Forms overrides */
+.form-control,
+.form-select {
+    background-color: rgba(30, 41, 59, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff !important;
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+label {
+    color: var(--text-muted);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    padding: 100px 0;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard Layout */
+.sidebar {
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--glass-border);
+    min-height: calc(100vh - 66px);
+}
+
+.dashboard-nav {
+    color: var(--text-muted);
+    border-radius: 12px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.dashboard-nav:hover {
+    background: rgba(108, 92, 231, 0.1);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.dashboard-nav.active {
+    background: linear-gradient(90deg, rgba(108, 92, 231, 0.2) 0%, transparent 100%);
+    color: var(--accent-color);
+    border-left: 4px solid var(--accent-color);
+}
+
+/* Dashboard Cards */
+.dash-metric-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dash-metric-icon {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 8rem;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+    transition: transform 0.5s ease;
+}
+
+.dash-metric-card:hover .dash-metric-icon {
+    transform: rotate(0) scale(1.1);
+}
+
+/* Table styling for dark theme */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-light);
+    color: var(--text-light);
+}
+
+.table-hover>tbody>tr:hover>* {
+    --bs-table-bg-state: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+}
+
+.table-light,
+.table-light>th,
+.table-light>td {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--accent-color);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+thead th {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+td {
+    border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Modals */
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+}
+
+.modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Badges */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.bg-danger-glow {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.bg-success-glow {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.bg-warning-glow {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.bg-primary-glow {
+    background: rgba(108, 92, 231, 0.2);
+    color: #a29bfe;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+}
+
+/* Additional Utilities */
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+.bg-accent {
+    background-color: var(--accent-color) !important;
+    color: #fff !important;
+}
+
+.bg-purple {
+    background-color: #a855f7 !important;
+}
+
+.bg-gradient-accent {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%) !important;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 15px rgba(0, 206, 201, 0.4);
+}
+
+.transition-all {
+    transition: all 0.3s ease-in-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.progress {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+.x-small {
+    font-size: 0.7rem;
+}
+
+/* ========================================
+   Dark Theme Compatibility & Glossy Text
+   ======================================== */
+
+/* Fix Bootstrap alerts for dark theme */
+.alert {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light) !important;
+    backdrop-filter: blur(12px);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #6ee7b7 !important;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #fca5a5 !important;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: #fcd34d !important;
+}
+
+.alert-info {
+    background: rgba(6, 182, 212, 0.15) !important;
+    border-color: rgba(6, 182, 212, 0.3) !important;
+    color: #67e8f9 !important;
+}
+
+.alert .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Fix dropdown items for dark theme */
+.dropdown-item {
+    color: var(--text-light) !important;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: rgba(108, 92, 231, 0.2) !important;
+    color: #fff !important;
+}
+
+.dropdown-item.text-danger {
+    color: #fca5a5 !important;
+}
+
+.dropdown-item.text-danger:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #fca5a5 !important;
+}
+
+/* Fix input-group-text for dark theme */
+.input-group-text {
+    background-color: transparent !important;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted) !important;
+}
+
+/* Fix Bootstrap btn-info text color */
+.btn-info {
+    color: #fff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-info:hover,
+.btn-info:focus {
+    color: #fff !important;
+}
+
+/* Fix select option elements for dark theme */
+option {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+/* Fix nav-pills active state for dark theme */
+.nav-pills .nav-link.active,
+.nav-pills .show>.nav-link {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #4834d4 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.nav-pills .nav-link {
+    color: var(--text-muted) !important;
+    transition: all 0.3s ease;
+}
+
+.nav-pills .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Ensure strong/bold text inherits proper colors in dark context */
+strong,
+b {
+    color: inherit;
+}
+
+/* Fix table text for dark theme */
+.table td,
+.table th {
+    color: var(--text-light);
+}
+
+/* ========================================
+   Glossy Text (see enhanced version below)
+   ======================================== */
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% center;
+    }
+    50% {
+        background-position: 100% center;
+    }
+    100% {
+        background-position: 0% center;
+    }
+}
+
+/* Fix form text for dark theme */
+.form-text {
+    color: var(--text-muted) !important;
+}
+
+/* Fix breadcrumb / general link colors */
+a:not(.btn):not(.nav-link):not(.dropdown-item):not(.navbar-brand) {
+    color: var(--accent-color);
+}
+
+/* Fix list-group items if used */
+.list-group-item {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+}
+
+/* Card text fix for dark theme */
+.card,
+.card-body {
+    color: var(--text-light);
+}
+
+/* ========================================
+   Comprehensive Dark Theme Text Overrides
+   ======================================== */
+
+/* Force all Bootstrap text utilities that default to black */
+.text-body {
+    color: var(--text-light) !important;
+}
+
+.text-dark {
+    color: #cbd5e1 !important;
+}
+
+/* Override Bootstrap's text-primary to match theme */
+.text-primary {
+    color: var(--secondary-color) !important;
+}
+
+/* Ensure all headings are white by default */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: #fff;
+}
+
+/* Ensure paragraphs and small text inherit light colors */
+p {
+    color: var(--text-muted);
+}
+
+small, .small {
+    color: var(--text-muted);
+}
+
+/* Fix Bootstrap card component colors */
+.card-title {
+    color: #fff !important;
+}
+
+.card-text {
+    color: var(--text-muted) !important;
+}
+
+.card-header {
+    color: #fff;
+    background-color: rgba(30, 41, 59, 0.7);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-footer {
+    color: var(--text-muted);
+    background-color: rgba(30, 41, 59, 0.5);
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Fix Bootstrap modal text */
+.modal-title {
+    color: #fff !important;
+}
+
+.modal-body {
+    color: var(--text-light);
+}
+
+/* Fix Bootstrap breadcrumb */
+.breadcrumb-item,
+.breadcrumb-item a {
+    color: var(--text-muted);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-light);
+}
+
+/* Fix Bootstrap pagination */
+.page-link {
+    color: var(--accent-color);
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Fix Bootstrap accordion */
+.accordion-button {
+    color: #fff !important;
+    background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.accordion-body {
+    color: var(--text-light);
+    background-color: var(--card-bg);
+}
+
+/* Fix any remaining Bootstrap table variants */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-bg-type: rgba(255, 255, 255, 0.02);
+    color: var(--text-light);
+}
+
+.table-dark {
+    --bs-table-bg: rgba(15, 23, 42, 0.8);
+    --bs-table-color: var(--text-light);
+    color: var(--text-light);
+}
+
+/* Fix tooltip/popover text */
+.tooltip-inner {
+    color: #fff;
+}
+
+/* Fix Bootstrap figure caption */
+.figure-caption {
+    color: var(--text-muted);
+}
+
+/* Fix blockquote */
+blockquote, .blockquote {
+    color: var(--text-light);
+}
+
+.blockquote-footer {
+    color: var(--text-muted);
+}
+
+/* Fix Bootstrap close button in dark context */
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ========================================
+   Enhanced Glossy & Beautiful Text Effects
+   ======================================== */
+
+/* Glossy white text with luminous glow */
+.text-white {
+    color: #fff !important;
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.12),
+        0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Enhanced heading glow — elegant and glossy */
+h1, h2, h3, .h1, .h2, .h3 {
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 255, 255, 0.05),
+        0 0 50px rgba(108, 92, 231, 0.06);
+}
+
+/* Sub-headings with softer glow */
+h4, h5, h6, .h4, .h5, .h6 {
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(255, 255, 255, 0.04);
+}
+
+/* Refined gradient text with stronger shimmer */
+.text-gradient {
+    background: linear-gradient(135deg, #c4b5fd 0%, #00cec9 40%, #a78bfa 70%, #00e5df 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 5s ease infinite;
+    filter: drop-shadow(0 0 12px rgba(0, 206, 201, 0.35)) drop-shadow(0 0 24px rgba(162, 155, 254, 0.15));
+}
+
+/* Glossy accent text with stronger neon glow */
+.text-accent {
+    color: var(--accent-color) !important;
+    text-shadow:
+        0 0 10px rgba(0, 206, 201, 0.5),
+        0 0 25px rgba(0, 206, 201, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Glossy hero title — prominent and eye-catching */
+.hero-title {
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(255, 255, 255, 0.06),
+        0 0 100px rgba(108, 92, 231, 0.08);
+    letter-spacing: -1px;
+}
+
+/* Glossy stat numbers — big and luminous */
+.display-1,
+.display-4 {
+    text-shadow:
+        0 0 40px rgba(255, 255, 255, 0.15),
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        0 0 80px rgba(108, 92, 231, 0.1);
+}
+
+/* Section headings in dashboard — refined glow */
+.content-section h1,
+.content-section h2 {
+    text-shadow:
+        0 1px 5px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(108, 92, 231, 0.12);
+}
+
+/* Glowing badge text */
+.badge {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Glossy muted text — subtle but readable */
+.text-muted {
+    color: #94a3b8 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Glossy bold/strong text */
+.fw-bold, .fw-semibold, strong, b {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Glossy navbar brand */
+.navbar-brand {
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.1),
+        0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Glossy button text */
+.btn {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.btn-accent,
+.btn-primary {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Glossy form labels */
+.form-label {
+    color: var(--text-muted);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Glossy dashboard sidebar text */
+.dashboard-nav .fw-bold {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-nav.active .fw-bold {
+    text-shadow:
+        0 0 12px rgba(0, 206, 201, 0.4),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Monospace text glow (for data values) */
+.font-monospace {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Warning, success, danger, info text enhanced glow */
+.text-warning {
+    text-shadow: 0 0 12px rgba(245, 158, 11, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.text-success {
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.text-danger {
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.text-info {
+    text-shadow: 0 0 12px rgba(6, 182, 212, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
